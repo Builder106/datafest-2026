@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training and held-out patients</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --ink: #1f2328; --muted: #59636e; --edge: #59636e; --box: #8c959f; --group: #d1d9e0; --groupfill: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --ink: #f0f6fc; --muted: #9198a1; --edge: #9198a1; --box: #656c76; --group: #3d444d; --groupfill: #151b23; --accent: #4493f8; } }
+html, body { margin: 0; background: var(--bg); }
+main { max-width: 850px; margin: 0 auto; }
+svg { display: block; width: 100%; height: auto; }
+text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.muted { fill: var(--muted); }
+.accent-text { fill: var(--accent); }
+.bg, .halo { fill: var(--bg); }
+.node { fill: var(--bg); stroke-width: 1.25; }
+.node.box { stroke: var(--box); }
+.node.accent { stroke: var(--accent); stroke-width: 2; }
+.group { fill: var(--groupfill); stroke: var(--group); }
+.boundary { fill: none; stroke: var(--box); stroke-dasharray: 6 6; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.edge.accent { stroke: var(--accent); stroke-width: 2; }
+.edge.dashed { stroke-dasharray: 6 5; }
+.lifeline { fill: none; stroke: var(--group); stroke-dasharray: 4 5; }
+.tip { fill: var(--edge); }
+.tip-accent { fill: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 227" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Training and held-out patients</title>
+<desc id="diagram-desc">Each fold has separate training and held-out patients. Missing values in both groups are filled using training medians. Models are fitted on training patients and scored on held-out patients.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip" d="M0,0 L10,5 L0,10 Z"/></marker>
+<marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip-accent" d="M0,0 L10,5 L0,10 Z"/></marker>
+</defs>
+<rect class="bg" width="850" height="227"/>
+<rect class="node box" x="15" y="92" width="155" height="46" rx="6"/>
+<text x="92.5" y="120" font-size="16" text-anchor="middle" font-weight="600">Patient table</text>
+<rect class="node box" x="225" y="15" width="172" height="67" rx="6"/>
+<text x="311" y="42" font-size="16" text-anchor="middle" font-weight="600">Training group</text>
+<text x="311" y="63" font-size="14" class="muted" text-anchor="middle">Fit imputation</text>
+<rect class="node box" x="225" y="165" width="194" height="46" rx="6"/>
+<text x="322" y="193" font-size="16" text-anchor="middle" font-weight="600">Held-out patients</text>
+<rect class="node box" x="465" y="15" width="170" height="46" rx="6"/>
+<text x="550" y="43" font-size="16" text-anchor="middle" font-weight="600">Fit models</text>
+<rect class="node box" x="465" y="165" width="170" height="46" rx="6"/>
+<text x="550" y="193" font-size="16" text-anchor="middle" font-weight="600">Impute features</text>
+<rect class="node accent" x="674" y="88" width="170" height="67" rx="6"/>
+<text x="759" y="115" font-size="16" text-anchor="middle" font-weight="600">Scores</text>
+<text x="759" y="136" font-size="14" class="muted" text-anchor="middle">One set per model</text>
+<path class="edge" d="M170,105.8 L197.5,105.8 L197.5,48.5 L225,48.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M170,124.2 L197.5,124.2 L197.5,188 L225,188" marker-end="url(#arrow)"/>
+<path class="edge" d="M397,48.5 L431,48.5 L431,38 L465,38" marker-end="url(#arrow)"/>
+<path class="edge" d="M419,188 L465,188" marker-end="url(#arrow)"/>
+<path class="edge accent" d="M311,82 L311,108 L550,108 L550,165" marker-end="url(#arrow-accent)"/>
+<rect class="halo" x="363.78" y="87" width="133.44" height="19"/>
+<text x="430.5" y="100" font-size="14" class="label accent-text" text-anchor="middle">Training medians</text>
+<path class="edge" d="M635,38 L754,36 L759,88" marker-end="url(#arrow)"/>
+<path class="edge" d="M635,188 L754,186 L759,155" marker-end="url(#arrow)"/>
+</svg>
+</main>
+<script type="application/json" id="diagram-spec">
+{
+  "title": "Training and held-out patients",
+  "desc": "Each fold has separate training and held-out patients. Missing values in both groups are filled using training medians. Models are fitted on training patients and scored on held-out patients.",
+  "width": 850,
+  "nodes": [
+    {
+      "id": "raw",
+      "x": 15,
+      "y": 92,
+      "w": 155,
+      "title": "Patient table",
+      "lines": [],
+      "accent": false,
+      "center": true
+    },
+    {
+      "id": "train",
+      "x": 225,
+      "y": 15,
+      "w": 172,
+      "title": "Training group",
+      "lines": [
+        "Fit imputation"
+      ],
+      "accent": false,
+      "center": true
+    },
+    {
+      "id": "test",
+      "x": 225,
+      "y": 165,
+      "w": 194,
+      "title": "Held-out patients",
+      "lines": [],
+      "accent": false,
+      "center": true
+    },
+    {
+      "id": "fit",
+      "x": 465,
+      "y": 15,
+      "w": 170,
+      "title": "Fit models",
+      "lines": [],
+      "accent": false,
+      "center": true
+    },
+    {
+      "id": "filled",
+      "x": 465,
+      "y": 165,
+      "w": 170,
+      "title": "Impute features",
+      "lines": [],
+      "accent": false,
+      "center": true
+    },
+    {
+      "id": "score",
+      "x": 674,
+      "y": 88,
+      "w": 170,
+      "title": "Scores",
+      "lines": [
+        "One set per model"
+      ],
+      "accent": true,
+      "center": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "raw.r@0.3",
+      "to": "train.l"
+    },
+    {
+      "from": "raw.r@0.7",
+      "to": "test.l"
+    },
+    {
+      "from": "train.r",
+      "to": "fit.l"
+    },
+    {
+      "from": "test.r",
+      "to": "filled.l"
+    },
+    {
+      "from": "train.b",
+      "to": "filled.t",
+      "via": [
+        [
+          311,
+          108
+        ],
+        [
+          550,
+          108
+        ]
+      ],
+      "label": "Training medians",
+      "accent": true
+    },
+    {
+      "from": "fit.r",
+      "to": "score.t",
+      "via": [
+        [
+          754,
+          36
+        ]
+      ]
+    },
+    {
+      "from": "filled.r",
+      "to": "score.b",
+      "via": [
+        [
+          754,
+          186
+        ]
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

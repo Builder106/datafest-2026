@@ -1,5 +1,3 @@
-# Technical Specifications
+# Pipeline documentation
 
-Technical specifications and architecture design docs for the DataFest-2026 analytical pipeline.
-
-- [Pipeline Architecture](../PIPELINE_ARCHITECTURE.md)
+See the [pipeline architecture](../PIPELINE_ARCHITECTURE.md) for the data flow and the [analysis guide](../../analysis/README.md) for setup and commands.
